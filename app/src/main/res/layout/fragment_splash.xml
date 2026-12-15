@@ -9,14 +9,17 @@
     android:background="@color/splash_background"
     tools:context=".view.fragment.SplashFragment">
 
-    <!-- Ícono animado (la animación se inicia desde el Fragment) -->
-    <ImageView
+    <!-- Ícono animado (la animación se inicia desde el Fragment).
+         ShapeableImageView + DogAppCircleShape recorta la imagen en círculo, igual que las fotos
+         del Home, para que el fondo gris de la imagen no se vea como un cuadro sobre el azul. -->
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/splash_dog_image"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
         android:contentDescription="@string/login_dog_description"
-        android:scaleType="fitCenter"
-        android:src="@drawable/dog_head"
+        android:scaleType="centerCrop"
+        android:src="@drawable/splash_dog"
+        app:shapeAppearanceOverlay="@style/DogAppCircleShape"
         app:layout_constraintBottom_toTopOf="@id/splash_title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
