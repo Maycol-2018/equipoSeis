@@ -9,17 +9,22 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
 import com.example.dogapp.databinding.FragmentLoginBinding
-import com.google.firebase.auth.FirebaseAuth
+import com.example.dogapp.viewmodel.AuthState
+import com.example.dogapp.viewmodel.LoginViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+// (Joel) HU1 + Hilt (Proyecto II): la autenticacion la hace LoginViewModel -> AuthRepository (MVVM)
+@AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
-    private val firebaseAuth by lazy { FirebaseAuth.getInstance() }
+    private val viewModel: LoginViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -33,6 +38,7 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         configureForm()
+        observeAuthState()
     }
 
     private fun configureForm() {
@@ -54,8 +60,7 @@ class LoginFragment : Fragment() {
     }
 
     private fun updateFormState() {
-        val isFormValid = binding.emailInput.text?.toString()?.isNotBlank() == true &&
-            binding.passwordInput.text?.toString()?.isNotBlank() == true
+        val isFormValid = isFormValid()
 
         binding.loginButton.isEnabled = isFormValid
         binding.registerButton.isEnabled = isFormValid
@@ -63,40 +68,33 @@ class LoginFragment : Fragment() {
     }
 
     private fun signIn() {
-        val email = binding.emailInput.text?.toString()?.trim().orEmpty()
-        val password = binding.passwordInput.text?.toString().orEmpty()
-
-        setLoading(true)
-        firebaseAuth.signInWithEmailAndPassword(email, password)
-            .addOnCompleteListener { task ->
-                if (!isAdded || _binding == null) return@addOnCompleteListener
-                setLoading(false)
-
-                if (task.isSuccessful) {
-                    navigateToHome()
-                } else {
-                    showMessage(R.string.login_incorrect)
-                }
-            }
+        viewModel.login(currentEmail(), currentPassword())
     }
 
     private fun register() {
-        val email = binding.emailInput.text?.toString()?.trim().orEmpty()
-        val password = binding.passwordInput.text?.toString().orEmpty()
-
-        setLoading(true)
-        firebaseAuth.createUserWithEmailAndPassword(email, password)
-            .addOnCompleteListener { task ->
-                if (!isAdded || _binding == null) return@addOnCompleteListener
-                setLoading(false)
-
-                if (task.isSuccessful) {
-                    navigateToHome()
-                } else {
-                    showMessage(R.string.register_error)
-                }
-            }
+        viewModel.register(currentEmail(), currentPassword())
     }
+
+    private fun observeAuthState() {
+        viewModel.authState.observe(viewLifecycleOwner) { state ->
+            setLoading(state is AuthState.Loading)
+            when (state) {
+                is AuthState.Success -> {
+                    viewModel.resetState()
+                    navigateToHome()
+                }
+                is AuthState.Error -> {
+                    viewModel.resetState()
+                    showMessage(state.messageResId)
+                }
+                else -> Unit
+            }
+        }
+    }
+
+    private fun currentEmail() = binding.emailInput.text?.toString().orEmpty()
+
+    private fun currentPassword() = binding.passwordInput.text?.toString().orEmpty()
 
     private fun navigateToHome() {
         findNavController().navigate(
@@ -116,10 +114,7 @@ class LoginFragment : Fragment() {
         binding.registerButton.isEnabled = !isLoading && isFormValid()
     }
 
-    private fun isFormValid(): Boolean {
-        return binding.emailInput.text?.toString()?.isNotBlank() == true &&
-            binding.passwordInput.text?.toString()?.isNotBlank() == true
-    }
+    private fun isFormValid(): Boolean = viewModel.isFormValid(currentEmail(), currentPassword())
 
     private fun showMessage(messageResId: Int) {
         Toast.makeText(requireContext(), messageResId, Toast.LENGTH_SHORT).show()

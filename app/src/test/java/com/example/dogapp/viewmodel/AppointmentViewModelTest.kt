@@ -169,4 +169,18 @@ class AppointmentViewModelTest {
 
         assertEquals(SaveState.Error, viewModel.updateState.value)
     }
+
+    // ---------- appointments (HU2) ----------
+
+    // (Joel) HU2: el Home recibe la lista que llega de Firestore, ordenada por turno
+    @Test
+    fun appointments_publicaLaListaDeCitasDelRepository() = runTest {
+        val citas = listOf(citaEjemplo, citaEjemplo.copy(id = "def456", turno = 2, petName = "Zeus"))
+        whenever(repository.observeAppointments()).thenReturn(flowOf(citas))
+        val homeViewModel = AppointmentViewModel(repository)
+
+        homeViewModel.appointments.observeForever { }
+
+        assertEquals(citas, homeViewModel.appointments.value)
+    }
 }

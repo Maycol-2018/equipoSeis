@@ -2,6 +2,7 @@ package com.example.dogapp.di
 
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.webservice.ApiService
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
@@ -41,5 +42,12 @@ object AppModule {
     @Singleton
     fun provideFirestore(): FirebaseFirestore {
         return FirebaseFirestore.getInstance()
+    }
+
+    // (Joel) HU1 + Hilt (Proyecto II): Firebase Authentication para el AuthRepository
+    @Provides
+    @Singleton
+    fun provideFirebaseAuth(): FirebaseAuth {
+        return FirebaseAuth.getInstance()
     }
 }

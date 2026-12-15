@@ -71,6 +71,31 @@
         app:layout_constraintTop_toBottomOf="@id/home_header"
         tools:listitem="@layout/item_appointment" />
 
+    <!-- (Joel) HU2: loading mientras llega la primera lectura de las citas desde Firestore -->
+    <ProgressBar
+        android:id="@+id/appointments_progress"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:indeterminateTint="@color/fab_pink"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/home_header" />
+
+    <!-- (Joel) HU2: mensaje cuando Firestore no tiene citas guardadas -->
+    <TextView
+        android:id="@+id/empty_appointments_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/home_empty_appointments"
+        android:textColor="@android:color/darker_gray"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/home_header" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/add_appointment_fab"
         android:layout_width="60dp"
