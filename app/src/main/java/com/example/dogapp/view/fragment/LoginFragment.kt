@@ -38,6 +38,8 @@ class LoginFragment : Fragment() {
     private fun configureForm() {
         val white = ContextCompat.getColor(requireContext(), R.color.white)
         val whiteStateList = ColorStateList.valueOf(white)
+        binding.emailLayout.setDefaultHintTextColor(whiteStateList)
+        binding.passwordLayout.setDefaultHintTextColor(whiteStateList)
         binding.emailLayout.setHintTextColor(whiteStateList)
         binding.passwordLayout.setHintTextColor(whiteStateList)
         binding.emailInput.setHintTextColor(white)
