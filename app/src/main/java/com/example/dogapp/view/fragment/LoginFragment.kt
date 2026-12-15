@@ -1,10 +1,12 @@
 package com.example.dogapp.view.fragment
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
@@ -34,6 +36,13 @@ class LoginFragment : Fragment() {
     }
 
     private fun configureForm() {
+        val white = ContextCompat.getColor(requireContext(), R.color.white)
+        val whiteStateList = ColorStateList.valueOf(white)
+        binding.emailLayout.setHintTextColor(whiteStateList)
+        binding.passwordLayout.setHintTextColor(whiteStateList)
+        binding.emailInput.setHintTextColor(white)
+        binding.passwordInput.setHintTextColor(white)
+
         binding.emailInput.doOnTextChanged { _, _, _, _ -> updateFormState() }
         binding.passwordInput.doOnTextChanged { _, _, _, _ -> updateFormState() }
 
