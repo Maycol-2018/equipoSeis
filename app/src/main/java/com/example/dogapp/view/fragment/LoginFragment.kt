@@ -63,8 +63,7 @@ class LoginFragment : Fragment() {
         val isFormValid = isFormValid()
 
         binding.loginButton.isEnabled = isFormValid
-        binding.registerButton.isEnabled = isFormValid
-        binding.registerButton.alpha = 1f
+        setRegisterEnabled(isFormValid)
     }
 
     private fun signIn() {
@@ -111,7 +110,14 @@ class LoginFragment : Fragment() {
         binding.emailInput.isEnabled = !isLoading
         binding.passwordInput.isEnabled = !isLoading
         binding.loginButton.isEnabled = !isLoading && isFormValid()
-        binding.registerButton.isEnabled = !isLoading && isFormValid()
+        setRegisterEnabled(!isLoading && isFormValid())
+    }
+
+    // (Joel) HU1 Criterios 12 y 13: "Regístrate" es un texto; se atenúa cuando está inactivo
+    // para que se note que no responde hasta llenar Email y Password
+    private fun setRegisterEnabled(enabled: Boolean) {
+        binding.registerButton.isEnabled = enabled
+        binding.registerButton.alpha = if (enabled) 1f else 0.5f
     }
 
     private fun isFormValid(): Boolean = viewModel.isFormValid(currentEmail(), currentPassword())
