@@ -1,6 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.DogApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- (Allan) Tema claro fijo: la app está diseñada con fondos blancos. Con DayNight, si el celular
+         estaba en modo oscuro, el texto de los campos y del Spinner salía blanco sobre blanco. -->
+    <style name="Theme.DogApp" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
