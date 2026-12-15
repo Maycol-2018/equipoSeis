@@ -1,13 +1,12 @@
 <resources>
     <string name="app_name">DogApp</string>
     <string name="login_dog_description">Cabeza de perro</string>
-    <string name="login_biometric_description">Autenticación con huella digital</string>
-    <string name="biometric_prompt_title">Autenticación con Biometría</string>
-    <string name="biometric_prompt_subtitle">Ingrese su huella digital</string>
-    <string name="biometric_prompt_cancel">Cancelar</string>
-    <string name="login_biometric_unavailable">La autenticación biométrica no está disponible en este dispositivo.</string>
-    <string name="login_biometric_not_enrolled">Configura una huella digital en el emulador o dispositivo para continuar.</string>
-    <string name="login_biometric_failed">La huella no fue reconocida. Inténtalo nuevamente.</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_register">Regístrate</string>
+    <string name="login_incorrect">Login incorrecto</string>
+    <string name="register_error">Error en el registro</string>
     <string name="home_admin_title">Administrador de Citas</string>
     <string name="home_add_appointment_description">Crear nueva cita</string>
     <string name="appointment_pet_image_description">Imagen de la mascota</string>
