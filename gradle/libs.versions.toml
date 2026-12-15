@@ -20,6 +20,9 @@ recyclerView = "1.3.2"
 retrofit = "2.11.0"   # (Yair) HU3: consumo de API
 glide = "4.16.0"      # (Yair) HU3: fotos de razas
 
+# (Yair) Hilt: inyeccion de dependencias (Proyecto II)
+hilt = "2.59"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -47,7 +50,14 @@ retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 
 
+# (Yair) Hilt: inyeccion de dependencias (Proyecto II)
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+
+# (Yair) Plugin de Hilt (Proyecto II)
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 
