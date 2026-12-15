@@ -20,4 +20,7 @@
 
     <!-- (Allan) HU4: azul oscuro del botón flotante "Editar" en el detalle de la cita -->
     <color name="edit_fab_dark_blue">#FF1F2A3A</color>
+
+    <!-- (Allan) HU0.1: azul oscuro del fondo del Splash -->
+    <color name="splash_background">#FF1C2733</color>
 </resources>

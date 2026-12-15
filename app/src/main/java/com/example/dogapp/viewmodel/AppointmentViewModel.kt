@@ -70,7 +70,7 @@ class AppointmentViewModel @Inject constructor(
         }
     }
 
-    // (Allan) HU4: avisa a la pantalla de detalle que la cita ya se borró de Room.
+    // (Allan) HU4: avisa a la pantalla de detalle que la cita ya se borró de Firestore.
     // Así el Fragment navega al Home solo cuando el borrado terminó (si navegara antes,
     // el ViewModel se destruiría y la corrutina del borrado podría cancelarse).
     private val _appointmentDeleted = MutableLiveData(false)

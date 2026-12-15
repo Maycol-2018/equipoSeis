@@ -20,7 +20,7 @@ import com.example.dogapp.model.Appointment
 import com.example.dogapp.viewmodel.AppointmentViewModel
 
 // (Allan) HU4: ventana "Detalle de la Cita".
-// Recibe el id de la cita que se tocó en el Home, la busca en Room (por medio del ViewModel)
+// Recibe el id de la cita que se tocó en el Home, la busca en Firestore (por medio del ViewModel)
 // y muestra toda su información. Desde aquí se puede eliminar la cita o ir a editarla.
 // (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
 @AndroidEntryPoint
@@ -75,7 +75,7 @@ class AppointmentDetailFragment : Fragment() {
             findNavController().popBackStack()
         }
 
-        // Botón rosado: elimina la cita de Room (sin diálogo de confirmación, como dice la HU)
+        // Botón rosado: elimina la cita de Firestore (sin diálogo de confirmación, como dice la HU)
         binding.deleteFab.setOnClickListener {
             appointment?.let { viewModel.deleteAppointment(it) }
         }
@@ -92,7 +92,7 @@ class AppointmentDetailFragment : Fragment() {
     }
 
     // (Allan) Busca la cita por el id que mandó el Home y la pinta en pantalla.
-    // Como viene de un Flow de Room, si la cita cambia la pantalla se actualiza sola.
+    // Como viene de un Flow que escucha Firestore, si la cita cambia la pantalla se actualiza sola.
     private fun observerAppointment() {
         // (Yair) Firestore: el id de la cita ahora es un String
         val appointmentId = requireArguments().getString("appointmentId") ?: return
@@ -126,7 +126,7 @@ class AppointmentDetailFragment : Fragment() {
     }
 
     // (Allan) Cuando el ViewModel avisa que ya borró la cita: mensaje y volver al Home.
-    // Home observa Room con Flow, así que la cita eliminada desaparece sola de la lista.
+    // Home escucha Firestore con un Flow, así que la cita eliminada desaparece sola de la lista.
     private fun observerDelete() {
         viewModel.appointmentDeleted.observe(viewLifecycleOwner) { deleted ->
             if (deleted) {

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (Allan) HU0.1: animación del perro del Splash. Salta hacia arriba y abajo mientras
+     se balancea un poco de lado a lado. repeatCount="infinite" + repeatMode="reverse" hace que
+     vaya y vuelva sin parar durante los 5 segundos del Splash. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/accelerate_decelerate_interpolator">
+
+    <!-- Salto: sube el 30% de su propia altura y vuelve a bajar -->
+    <translate
+        android:duration="500"
+        android:fromYDelta="0"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"
+        android:toYDelta="-30%" />
+
+    <!-- Balanceo: gira 10 grados a cada lado desde el centro de la imagen -->
+    <rotate
+        android:duration="1000"
+        android:fromDegrees="-10"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:repeatCount="infinite"
+        android:repeatMode="reverse"
+        android:toDegrees="10" />
+</set>
