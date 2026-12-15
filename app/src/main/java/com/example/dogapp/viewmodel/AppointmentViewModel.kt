@@ -1,23 +1,25 @@
 package com.example.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.dogapp.data.AppDatabase
 import com.example.dogapp.model.Appointment
 import com.example.dogapp.repository.AppointmentRepository
 import kotlinx.coroutines.launch
+// (Yair) Hilt (Proyecto II)
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
 // (Yair) HU3: LiveData para exponer la lista de razas y el estado del guardado a la pantalla
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 
-class AppointmentViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = AppointmentRepository(
-        AppDatabase.getInstance(application).appointmentDao()
-    )
+// (Yair) Hilt (Proyecto II): @HiltViewModel + @Inject constructor = Hilt crea el ViewModel y le
+// entrega el Repository. Ya no es AndroidViewModel ni construye el Repository con AppDatabase.
+@HiltViewModel
+class AppointmentViewModel @Inject constructor(
+    private val repository: AppointmentRepository
+) : ViewModel() {
 
     val appointments = repository.observeAppointments().asLiveData()
 
@@ -34,11 +36,8 @@ class AppointmentViewModel(application: Application) : AndroidViewModel(applicat
     val saveState: LiveData<SaveState> = _saveState
 
 
-    init {
-        viewModelScope.launch {
-            repository.seedDefaultAppointmentsIfEmpty()
-        }
-    }
+    // (Yair) Firestore (Proyecto II): se quito el init con las citas de ejemplo (seed de Room).
+    // Con Firestore todos comparten los mismos datos y el seed los duplicaria en cada celular.
 
 
 
@@ -52,7 +51,7 @@ class AppointmentViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     // (Yair) HU3: guarda la cita nueva y le avisa a la pantalla cómo va, usando saveState.
-    // Flujo: Loading -> (repository guarda en Room con la foto de la raza) -> Success, o Error si algo falla.
+    // Flujo: Loading -> (repository guarda en Firestore con la foto de la raza) -> Success, o Error si algo falla.
     fun saveAppointment(
         petName: String,
         breed: String,
@@ -77,8 +76,9 @@ class AppointmentViewModel(application: Application) : AndroidViewModel(applicat
     private val _appointmentDeleted = MutableLiveData(false)
     val appointmentDeleted: LiveData<Boolean> = _appointmentDeleted
 
-    // (Allan) HU4: la cita que se muestra en el detalle, buscada por su id (el "turno")
-    fun getAppointment(id: Long): LiveData<Appointment?> =
+    // (Allan) HU4: la cita que se muestra en el detalle, buscada por su id.
+    // (Yair) Firestore: el id ahora es un String (id del documento), ya no un Long.
+    fun getAppointment(id: String): LiveData<Appointment?> =
         repository.observeAppointment(id).asLiveData()
 
     // (Allan) HU4: elimina la cita y luego avisa con appointmentDeleted

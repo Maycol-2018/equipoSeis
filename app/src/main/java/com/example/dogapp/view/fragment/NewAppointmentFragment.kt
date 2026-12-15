@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
@@ -22,6 +23,8 @@ import com.example.dogapp.viewmodel.SaveState
 // (Yair) HU3: ventana "Nueva Cita". Muestra el formulario, valida los campos,
 // carga las razas desde la API y guarda la cita usando el ViewModel.
 // El Fragment solo maneja la pantalla: no sabe nada de Room ni de Retrofit (eso es del Repository).
+// (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
+@AndroidEntryPoint
 class NewAppointmentFragment : Fragment() {
 
     // (Yair) ViewBinding: acceso a las vistas del XML sin findViewById.
