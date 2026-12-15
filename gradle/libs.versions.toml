@@ -10,8 +10,6 @@ activityKtx = "1.9.3"
 fragmentKtx = "1.8.5"
 constraintLayout = "2.2.0"
 navigation = "2.8.5"
-biometric = "1.1.0"
-lottie = "6.6.2"
 room = "2.8.4"
 ksp = "2.3.12"
 lifecycle = "2.6.2"
@@ -46,8 +44,6 @@ androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", ve
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintLayout" }
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
-androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
-lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
