@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,6 +16,8 @@ import com.example.dogapp.databinding.FragmentHomeAdminBinding
 import com.example.dogapp.view.adapter.AppointmentAdapter
 import com.example.dogapp.viewmodel.AppointmentViewModel
 
+// (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
+@AndroidEntryPoint
 class HomeAdminFragment : Fragment() {
 
     private var _binding: FragmentHomeAdminBinding? = null
