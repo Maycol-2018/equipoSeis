@@ -59,14 +59,17 @@ Editar Cita ──(Editar Cita)──► actualiza la cita y vuelve al Home
 - Fondo gris oscuro, sin toolbar.
 - Cabeza de perro con fondo transparente arriba a la derecha y título `DogApp` con fuente externa (`Lilita One`).
 - Ícono propio de la aplicación.
-- En la versión 2.0 esta historia pasa a ser **Login y Registro** con email y contraseña usando
-  **Firebase Authentication**.
+- **Login y Registro** con email y contraseña (solo números, máx. 6) usando **Firebase Authentication**.
+- Los botones Login y Regístrate se habilitan solo con ambos campos llenos. Si falla aparece
+  "Login incorrecto" o "Error en el registro"; si funciona, abre el Home sin poder volver al Login.
+- Sigue MVVM: `LoginFragment` → `LoginViewModel` (estados `AuthState`) → `AuthRepository` → `FirebaseAuth`.
 
 ### HU2 · Home Administrador de Citas
 - Header gris oscuro con la esquina inferior izquierda curva, título "Administrador de Citas" y logo de DogApp.
 - `RecyclerView` con tarjetas blancas redondeadas: foto circular de la mascota (Glide), nombre, síntoma y turno.
 - Botón flotante rosado `#F05861` que abre Nueva Cita. Cada tarjeta abre el Detalle de la Cita.
-- La lista se lee de Firestore.
+- La lista se lee de Firestore en tiempo real, ordenada por turno. Mientras llega la primera lectura se
+  muestra un loading, y si no hay citas aparece "No hay citas agendadas".
 
 ### HU3 · Nueva Cita
 - Toolbar oscura con esquinas inferiores curvas, título centrado y flecha rosada.
@@ -101,17 +104,18 @@ con la que tiene debajo:
 Fragment (View)        muestra la pantalla y escucha los eventos del usuario  (@AndroidEntryPoint)
       │ observa LiveData / llama funciones
       ▼
-AppointmentViewModel   guarda el estado de la pantalla y lanza corrutinas    (@HiltViewModel)
+AppointmentViewModel / LoginViewModel    estado de la pantalla y corrutinas   (@HiltViewModel)
       │
       ▼
-AppointmentRepository  único punto de acceso a los datos                    (@Inject constructor)
+AppointmentRepository / AuthRepository   acceso a los datos                  (@Inject constructor)
       │
-      ├──► Firebase Firestore   colección "appointments" en la nube
-      └──► Retrofit (ApiService) API REST dog.ceo
+      ├──► Firebase Firestore      colección "appointments" en la nube
+      ├──► Firebase Authentication login y registro con email y password
+      └──► Retrofit (ApiService)   API REST dog.ceo
 ```
 
 - Hilt crea el Repository y el ViewModel. Las dependencias que no puede construir solo (Retrofit,
-  `ApiService` y `FirebaseFirestore`) se declaran en `di/AppModule.kt`.
+  `ApiService`, `FirebaseFirestore` y `FirebaseAuth`) se declaran en `di/AppModule.kt`.
 - Los Fragments **no** acceden a Firestore ni a Retrofit directamente.
 - El Repository escucha Firestore con `addSnapshotListener` dentro de un `callbackFlow`; el ViewModel lo
   convierte a `LiveData`, por eso las pantallas se actualizan solas.
@@ -126,13 +130,14 @@ app/src/main/java/com/example/dogapp/
 ├── DogApplication.kt                @HiltAndroidApp: punto de partida de Hilt
 ├── MainActivity.kt                  Activity única que aloja el NavHostFragment
 ├── di/
-│   └── AppModule.kt                 provee Retrofit, ApiService y FirebaseFirestore
+│   └── AppModule.kt                 provee Retrofit, ApiService, FirebaseFirestore y FirebaseAuth
 ├── model/
 │   ├── Appointment.kt               documento de una cita en Firestore
 │   ├── BreedsResponse.kt            respuesta de la API con la lista de razas
 │   └── BreedImageResponse.kt        respuesta de la API con la foto
 ├── repository/
-│   └── AppointmentRepository.kt     une Firestore y la API
+│   ├── AppointmentRepository.kt     une Firestore y la API
+│   └── AuthRepository.kt            login y registro con Firebase Authentication
 ├── utils/
 │   └── Constants.kt                 URL base y endpoints de dog.ceo
 ├── view/
@@ -146,12 +151,15 @@ app/src/main/java/com/example/dogapp/
 │       └── EditAppointmentFragment.kt     HU5
 ├── viewmodel/
 │   ├── AppointmentViewModel.kt
+│   ├── LoginViewModel.kt
+│   ├── AuthState.kt
 │   └── SaveState.kt
 └── webservice/
     └── ApiService.kt                endpoints de Retrofit
 
 app/src/test/java/com/example/dogapp/viewmodel/
-└── AppointmentViewModelTest.kt      pruebas unitarias del ViewModel (JUnit + Mockito)
+├── AppointmentViewModelTest.kt      pruebas de AppointmentViewModel (JUnit + Mockito)
+└── LoginViewModelTest.kt            pruebas de LoginViewModel (JUnit + Mockito)
 ```
 
 La navegación entre pantallas está en `app/src/main/res/navigation/nav_graph.xml` (Navigation Component,
@@ -189,8 +197,13 @@ dos citas creadas al mismo tiempo no reciban el mismo número.
 
 ## Pruebas unitarias
 
-`AppointmentViewModelTest` prueba los métodos del ViewModel con **JUnit 4** y **Mockito**: el Repository es
-un *mock*, así que se prueba solo la lógica del ViewModel, sin Firebase ni internet.
+Se prueban con **JUnit 4** y **Mockito** el 100 % de los métodos públicos de cada ViewModel. Los
+Repositories son *mocks*, así que se prueba solo la lógica del ViewModel, sin Firebase ni internet.
+
+| Clase de prueba | Métodos cubiertos |
+|---|---|
+| `AppointmentViewModelTest` | `appointments`, `loadBreeds`, `saveAppointment`, `getAppointment`, `deleteAppointment`, `updateAppointment` |
+| `LoginViewModelTest` | `isFormValid`, `login`, `register`, `resetState` |
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest
@@ -213,8 +226,11 @@ Requisitos: Android 7.0 (API 24) o superior. Compila con `targetSdk 37`.
 
 ## Cómo ejecutar
 
-1. Abrir la carpeta del proyecto en Android Studio y esperar el *Gradle Sync*.
-2. Verificar que exista `app/google-services.json` (configuración del proyecto de Firebase).
+1. Abrir la carpeta del proyecto en Android Studio (JDK 17 o superior) y esperar el *Gradle Sync*.
+2. Verificar que exista `app/google-services.json` (configuración del proyecto de Firebase). Si se usa otro
+   proyecto de Firebase: registrar la app Android con el paquete `com.example.dogapp`, descargar su
+   `google-services.json` en `app/`, habilitar **Authentication → Email/Password** y crear la base de
+   **Cloud Firestore** (colecciones `appointments` y `counters`, se crean solas al guardar la primera cita).
 3. Ejecutar la configuración `app` en un dispositivo o emulador con internet, o desde la terminal:
 
 ```powershell
@@ -233,7 +249,9 @@ Cada integrante trabaja en su propia rama creada desde `develop` y la integra co
 | `yair` | HU3 Nueva Cita (Sprint 1) |
 | `allan` | HU4 Detalle de la Cita (Sprint 1) |
 | `joel` | HU5 Editar Cita (Sprint 1) |
-| Yair | Hilt, migración a Firestore y pruebas unitarias (Sprint 2) |
+| `yair-hu3-*` | Migración de HU3 a Firestore (Sprint 2) |
+| `joel-sprint2` | HU2 Home con Firestore, Hilt en Login, pruebas unitarias, limpieza y README (Sprint 2) |
+| `maycol` | HU1 Login y Registro con Firebase Authentication (Sprint 2) |
 | `allan-sprint2` | HU0.1 Splash y cierre de HU5 en Firestore (Sprint 2) |
 
 Los commits siguen *Conventional Commits* en inglés y mencionan la HU:
