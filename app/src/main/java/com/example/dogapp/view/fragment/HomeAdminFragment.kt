@@ -48,7 +48,13 @@ class HomeAdminFragment : Fragment() {
             adapter = appointmentAdapter
         }
 
+        // (Joel) HU2: la lista viene de Firestore en tiempo real (snapshot listener del Repository).
+        // Mientras llega la primera lectura se muestra el loading; si no hay citas, un mensaje.
+        binding.appointmentsProgress.visibility = View.VISIBLE
         viewModel.appointments.observe(viewLifecycleOwner) { appointments ->
+            binding.appointmentsProgress.visibility = View.GONE
+            binding.emptyAppointmentsText.visibility =
+                if (appointments.isEmpty()) View.VISIBLE else View.GONE
             appointmentAdapter.submitList(appointments)
         }
 
