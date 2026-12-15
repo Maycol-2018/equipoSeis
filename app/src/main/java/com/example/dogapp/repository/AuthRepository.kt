@@ -1,6 +1,5 @@
 package com.example.dogapp.repository
 
-import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
@@ -30,12 +29,6 @@ class AuthRepository @Inject constructor(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        // (Joel) Deja en Logcat el motivo real (contraseña corta, email repetido, sin internet...)
-        Log.w(TAG, "Firebase Authentication fallo", e)
         false
-    }
-
-    private companion object {
-        const val TAG = "AuthRepository"
     }
 }
