@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
@@ -21,6 +22,8 @@ import com.example.dogapp.viewmodel.AppointmentViewModel
 // (Allan) HU4: ventana "Detalle de la Cita".
 // Recibe el id de la cita que se tocó en el Home, la busca en Room (por medio del ViewModel)
 // y muestra toda su información. Desde aquí se puede eliminar la cita o ir a editarla.
+// (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
+@AndroidEntryPoint
 class AppointmentDetailFragment : Fragment() {
 
     private var _binding: FragmentAppointmentDetailBinding? = null

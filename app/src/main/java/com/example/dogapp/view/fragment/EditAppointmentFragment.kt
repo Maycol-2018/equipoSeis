@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.dogapp.R
@@ -23,6 +24,8 @@ import com.example.dogapp.viewmodel.SaveState
 // (Joel) HU5: ventana "Editar Cita".
 // Recibe el id de la cita desde el Detalle, llena el formulario con sus datos actuales,
 // valida los campos y guarda los cambios en Room por medio del ViewModel.
+// (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
+@AndroidEntryPoint
 class EditAppointmentFragment : Fragment() {
 
     private var _binding: FragmentEditAppointmentBinding? = null

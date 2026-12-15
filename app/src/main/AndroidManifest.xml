@@ -16,7 +16,8 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/dog_head"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DogApp">
+        android:theme="@style/Theme.DogApp"
+        android:name=".DogApplication">
         <activity
             android:name=".MainActivity"
             android:exported="true">

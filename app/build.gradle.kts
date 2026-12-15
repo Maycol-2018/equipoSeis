@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)   // (Yair) Hilt (Proyecto II)
 }
 
 android {
@@ -60,4 +61,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.glide)
+
+
+    // (Yair) Hilt: inyeccion de dependencias (Proyecto II)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 }

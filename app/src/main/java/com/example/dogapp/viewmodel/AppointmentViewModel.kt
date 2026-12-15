@@ -1,23 +1,25 @@
 package com.example.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.dogapp.data.AppDatabase
 import com.example.dogapp.model.Appointment
 import com.example.dogapp.repository.AppointmentRepository
 import kotlinx.coroutines.launch
+// (Yair) Hilt (Proyecto II)
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
 // (Yair) HU3: LiveData para exponer la lista de razas y el estado del guardado a la pantalla
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 
-class AppointmentViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = AppointmentRepository(
-        AppDatabase.getInstance(application).appointmentDao()
-    )
+// (Yair) Hilt (Proyecto II): @HiltViewModel + @Inject constructor = Hilt crea el ViewModel y le
+// entrega el Repository. Ya no es AndroidViewModel ni construye el Repository con AppDatabase.
+@HiltViewModel
+class AppointmentViewModel @Inject constructor(
+    private val repository: AppointmentRepository
+) : ViewModel() {
 
     val appointments = repository.observeAppointments().asLiveData()
 

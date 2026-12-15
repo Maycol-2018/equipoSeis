@@ -6,16 +6,18 @@ import kotlinx.coroutines.flow.Flow
 
 // Yair
 import com.example.dogapp.webservice.ApiService
-import com.example.dogapp.webservice.ApiUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+// (Yair) Hilt (Proyecto II): @Inject permite que Hilt cree el Repository solo
+import javax.inject.Inject
 
 
-class AppointmentRepository(
+// (Yair) Hilt (Proyecto II): @Inject constructor = Hilt le entrega el DAO y el ApiService
+// (los provee AppModule). Ya no hace falta el valor por defecto con ApiUtils.
+class AppointmentRepository @Inject constructor(
     private val appointmentDao: AppointmentDao,
-    // (Yair) HU3: servicio de red para consultar dog.ceo. Tiene valor por defecto, así el código de Maycol que crea el Repository con un solo parámetro sigue funcionando sin cambios.
-    private val apiService: ApiService = ApiUtils.getApiService()
+    private val apiService: ApiService
 ) {
 
 
