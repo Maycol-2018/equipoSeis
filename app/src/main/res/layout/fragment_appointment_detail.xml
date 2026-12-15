@@ -84,7 +84,7 @@
             android:paddingEnd="20dp"
             android:paddingBottom="24dp">
 
-            <!-- Turno de la cita (id de Room), arriba a la derecha -->
+            <!-- Turno de la cita (contador en Firestore), arriba a la derecha -->
             <TextView
                 android:id="@+id/detail_turn"
                 android:layout_width="wrap_content"

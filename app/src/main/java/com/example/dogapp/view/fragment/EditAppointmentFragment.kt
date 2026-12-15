@@ -23,7 +23,7 @@ import com.example.dogapp.viewmodel.SaveState
 
 // (Joel) HU5: ventana "Editar Cita".
 // Recibe el id de la cita desde el Detalle, llena el formulario con sus datos actuales,
-// valida los campos y guarda los cambios en Room por medio del ViewModel.
+// valida los campos y guarda los cambios en Firestore por medio del ViewModel.
 // (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
 @AndroidEntryPoint
 class EditAppointmentFragment : Fragment() {
@@ -33,10 +33,10 @@ class EditAppointmentFragment : Fragment() {
 
     private val viewModel: AppointmentViewModel by viewModels()
 
-    // (Joel) La cita que se está editando (tal como está guardada en Room)
+    // (Joel) La cita que se está editando (tal como está guardada en Firestore)
     private var appointment: Appointment? = null
 
-    // (Joel) Para llenar el formulario solo la primera vez: si Room vuelve a emitir la cita,
+    // (Joel) Para llenar el formulario solo la primera vez: si Firestore vuelve a emitir la cita,
     // no se borra lo que el usuario ya escribió
     private var datosCargados = false
 
@@ -123,7 +123,7 @@ class EditAppointmentFragment : Fragment() {
         observerUpdateState()
     }
 
-    // (Joel) Trae la cita desde Room con el id que mandó el Detalle y llena el formulario
+    // (Joel) Trae la cita desde Firestore con el id que mandó el Detalle y llena el formulario
     private fun observerAppointment() {
         // (Yair) Firestore: el id de la cita ahora es un String
         val appointmentId = requireArguments().getString("appointmentId") ?: return
