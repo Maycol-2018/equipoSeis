@@ -36,11 +36,8 @@ class AppointmentViewModel @Inject constructor(
     val saveState: LiveData<SaveState> = _saveState
 
 
-    init {
-        viewModelScope.launch {
-            repository.seedDefaultAppointmentsIfEmpty()
-        }
-    }
+    // (Yair) Firestore (Proyecto II): se quito el init con las citas de ejemplo (seed de Room).
+    // Con Firestore todos comparten los mismos datos y el seed los duplicaria en cada celular.
 
 
 
@@ -54,7 +51,7 @@ class AppointmentViewModel @Inject constructor(
     }
 
     // (Yair) HU3: guarda la cita nueva y le avisa a la pantalla cómo va, usando saveState.
-    // Flujo: Loading -> (repository guarda en Room con la foto de la raza) -> Success, o Error si algo falla.
+    // Flujo: Loading -> (repository guarda en Firestore con la foto de la raza) -> Success, o Error si algo falla.
     fun saveAppointment(
         petName: String,
         breed: String,
@@ -79,8 +76,9 @@ class AppointmentViewModel @Inject constructor(
     private val _appointmentDeleted = MutableLiveData(false)
     val appointmentDeleted: LiveData<Boolean> = _appointmentDeleted
 
-    // (Allan) HU4: la cita que se muestra en el detalle, buscada por su id (el "turno")
-    fun getAppointment(id: Long): LiveData<Appointment?> =
+    // (Allan) HU4: la cita que se muestra en el detalle, buscada por su id.
+    // (Yair) Firestore: el id ahora es un String (id del documento), ya no un Long.
+    fun getAppointment(id: String): LiveData<Appointment?> =
         repository.observeAppointment(id).asLiveData()
 
     // (Allan) HU4: elimina la cita y luego avisa con appointmentDeleted

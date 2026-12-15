@@ -125,7 +125,8 @@ class EditAppointmentFragment : Fragment() {
 
     // (Joel) Trae la cita desde Room con el id que mandó el Detalle y llena el formulario
     private fun observerAppointment() {
-        val appointmentId = requireArguments().getLong("appointmentId")
+        // (Yair) Firestore: el id de la cita ahora es un String
+        val appointmentId = requireArguments().getString("appointmentId") ?: return
         viewModel.getAppointment(appointmentId).observe(viewLifecycleOwner) { cita ->
             if (cita != null) {
                 appointment = cita

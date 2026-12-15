@@ -36,7 +36,7 @@ class AppointmentAdapter(
             binding.petName.text = appointment.petName
             binding.petSymptom.text = appointment.symptomDescription
             binding.appointmentTurn.text =
-                binding.root.context.getString(R.string.appointment_turn_format, appointment.id)
+                binding.root.context.getString(R.string.appointment_turn_format, appointment.turno) // (Yair) Firestore: el turno ahora es el campo "turno"
 
             // (Yair) HU3: si la cita tiene foto de la API (petImageUrl) se descarga con Glide;
             // si no (citas de ejemplo), se usa la imagen local de siempre.

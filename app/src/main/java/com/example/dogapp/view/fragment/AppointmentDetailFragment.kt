@@ -94,7 +94,8 @@ class AppointmentDetailFragment : Fragment() {
     // (Allan) Busca la cita por el id que mandó el Home y la pinta en pantalla.
     // Como viene de un Flow de Room, si la cita cambia la pantalla se actualiza sola.
     private fun observerAppointment() {
-        val appointmentId = requireArguments().getLong("appointmentId")
+        // (Yair) Firestore: el id de la cita ahora es un String
+        val appointmentId = requireArguments().getString("appointmentId") ?: return
         viewModel.getAppointment(appointmentId).observe(viewLifecycleOwner) { cita ->
             // null = la cita ya no existe (se acaba de eliminar): no hay nada que pintar
             if (cita != null) {
@@ -106,7 +107,7 @@ class AppointmentDetailFragment : Fragment() {
 
     private fun mostrarCita(cita: Appointment) {
         binding.detailTitle.text = cita.petName
-        binding.detailTurn.text = getString(R.string.appointment_turn_format, cita.id)
+        binding.detailTurn.text = getString(R.string.appointment_turn_format, cita.turno)
         binding.detailBreed.text = cita.breed
         binding.detailSymptom.text = cita.symptomDescription
         binding.detailOwner.text = getString(R.string.appointment_detail_owner_format, cita.ownerName)

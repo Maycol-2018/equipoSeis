@@ -23,6 +23,17 @@ glide = "4.16.0"      # (Yair) HU3: fotos de razas
 # (Yair) Hilt: inyeccion de dependencias (Proyecto II)
 hilt = "2.59"
 
+# (Yair) Firebase: plugin de Google Services, BoM y coroutines para usar .await() con Firestore
+googleServices = "4.6.0"
+firebaseBom = "34.17.0"
+coroutinesPlayServices = "1.10.2"
+
+# (Yair) Pruebas unitarias (JUnit + Mockito + coroutines-test)
+mockito = "5.14.2"
+mockitoKotlin = "5.4.0"
+coroutinesTest = "1.10.2"
+archCoreTesting = "2.2.0"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -54,10 +65,26 @@ glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "gl
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 
+# (Yair) Firebase (el BoM fija la versión de firestore y auth, por eso no llevan versión)
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+
+# (Yair) Librerias para las pruebas unitarias
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockitoKotlin" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+androidx-arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCoreTesting" }
+
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 # (Yair) Plugin de Hilt (Proyecto II)
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
+# (Yair) Plugin que procesa google-services.json
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 
