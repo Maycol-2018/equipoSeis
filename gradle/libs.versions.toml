@@ -28,6 +28,12 @@ googleServices = "4.6.0"
 firebaseBom = "34.17.0"
 coroutinesPlayServices = "1.10.2"
 
+# (Yair) Pruebas unitarias (JUnit + Mockito + coroutines-test)
+mockito = "5.14.2"
+mockitoKotlin = "5.4.0"
+coroutinesTest = "1.10.2"
+archCoreTesting = "2.2.0"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -64,6 +70,13 @@ firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.r
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+
+# (Yair) Librerias para las pruebas unitarias
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockitoKotlin" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+androidx-arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCoreTesting" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

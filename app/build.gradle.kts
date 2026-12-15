@@ -38,6 +38,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    // (Yair) Pruebas unitarias: Mockito (Byte Buddy) todavia no soporta oficialmente Java 25,
+    // esta opcion le permite funcionar igual. Solo afecta a las pruebas, no a la app.
+    testOptions {
+        unitTests.all {
+            it.jvmArgs("-Dnet.bytebuddy.experimental=true")
+        }
+    }
+
+
 }
 
 dependencies {
@@ -76,4 +86,13 @@ dependencies {
     implementation(libs.firebase.auth)
     // (Yair) Para usar.await() con las tareas de Firebase en corrutinas
     implementation(libs.coroutines.play.services)
+
+
+    // (Yair) Pruebas unitarias del ViewModel
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.arch.core.testing)
+
+
 }
