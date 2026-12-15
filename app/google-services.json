@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "847163377104",
+    "project_id": "equiposeis-dogapp",
+    "storage_bucket": "equiposeis-dogapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:847163377104:android:9382bb41178a9f25fa65d5",
+        "android_client_info": {
+          "package_name": "com.example.dogapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd1pk09tw1d5A4MA0Onf3htUzxMuxrY0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

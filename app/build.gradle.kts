@@ -2,6 +2,10 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)   // (Yair) Hilt (Proyecto II)
+
+    // (Yair) Procesa google-services.json (Firebase)
+    alias(libs.plugins.google.services)
+
 }
 
 android {
@@ -47,12 +51,11 @@ dependencies {
     implementation(libs.androidx.biometric)
     implementation(libs.material)
     implementation(libs.lottie)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
+
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.livedata.ktx)
     implementation(libs.androidx.recyclerview)
-    ksp(libs.androidx.room.compiler)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
@@ -66,4 +69,11 @@ dependencies {
     // (Yair) Hilt: inyeccion de dependencias (Proyecto II)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    // (Yair) Firebase: el BoM controla las versiones de Firestore y Auth
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.auth)
+    // (Yair) Para usar.await() con las tareas de Firebase en corrutinas
+    implementation(libs.coroutines.play.services)
 }

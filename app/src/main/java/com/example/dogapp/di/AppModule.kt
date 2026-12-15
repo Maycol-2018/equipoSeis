@@ -1,21 +1,18 @@
 package com.example.dogapp.di
 
-import android.content.Context
-import com.example.dogapp.data.AppDatabase
-import com.example.dogapp.data.AppointmentDao
 import com.example.dogapp.utils.Constants
 import com.example.dogapp.webservice.ApiService
+import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 // (Yair) Modulo de Hilt (Proyecto II): aqui se le explica a Hilt COMO crear las dependencias
-// que no puede construir solo (Retrofit, ApiService, base de datos y DAO).
+// que no puede construir solo (Retrofit, ApiService y Firestore).
 // @InstallIn(SingletonComponent) = viven mientras viva la app (una sola instancia).
 @Module
 @InstallIn(SingletonComponent::class)
@@ -38,17 +35,11 @@ object AppModule {
         return retrofit.create(ApiService::class.java)
     }
 
-    // (Yair) Base de datos Room. Se reutiliza getInstance para mantener la misma configuracion.
-    // @ApplicationContext = Hilt entrega el contexto de la aplicacion.
+    // (Yair) Firestore (Proyecto II): reemplaza a Room. Hilt entrega la misma instancia
+    // al Repository. Esta base de datos vive en la nube de Firebase.
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
-        return AppDatabase.getInstance(context)
-    }
-
-    // (Yair) DAO de citas, que sale de la base de datos
-    @Provides
-    fun provideAppointmentDao(database: AppDatabase): AppointmentDao {
-        return database.appointmentDao()
+    fun provideFirestore(): FirebaseFirestore {
+        return FirebaseFirestore.getInstance()
     }
 }

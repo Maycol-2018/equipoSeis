@@ -43,7 +43,7 @@
         tools:layout="@layout/fragment_appointment_detail">
         <argument
             android:name="appointmentId"
-            app:argType="long" />
+            app:argType="string" />
         <!-- (Allan) HU4: botón azul "Editar" del detalle -> HU5 -->
         <action
             android:id="@+id/action_appointmentDetailFragment_to_editAppointmentFragment"
@@ -58,6 +58,6 @@
         tools:layout="@layout/fragment_edit_appointment">
         <argument
             android:name="appointmentId"
-            app:argType="long" />
+            app:argType="string" />
     </fragment>
 </navigation>
