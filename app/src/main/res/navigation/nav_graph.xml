@@ -53,7 +53,7 @@
     <fragment
         android:id="@+id/appointmentDetailFragment"
         android:name="com.example.dogapp.view.fragment.AppointmentDetailFragment"
-        android:label="@string/appointment_detail_placeholder_title"
+        android:label="@string/appointment_detail_title"
         tools:layout="@layout/fragment_appointment_detail">
         <argument
             android:name="appointmentId"

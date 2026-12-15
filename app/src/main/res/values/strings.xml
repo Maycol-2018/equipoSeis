@@ -12,8 +12,7 @@
     <string name="home_add_appointment_description">Crear nueva cita</string>
     <string name="appointment_pet_image_description">Imagen de la mascota</string>
     <string name="appointment_turn_format"># %1$d</string>
-    <string name="new_appointment_placeholder_title">Nueva Cita</string>
-    <string name="appointment_detail_placeholder_title">Detalle de la Cita</string>
+    <string name="appointment_detail_title">Detalle de la Cita</string>
 
 
 
