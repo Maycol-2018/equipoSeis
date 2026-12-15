@@ -48,7 +48,7 @@ class LoginFragment : Fragment() {
 
         binding.loginButton.isEnabled = isFormValid
         binding.registerButton.isEnabled = isFormValid
-        binding.registerButton.alpha = if (isFormValid) 1f else 0.5f
+        binding.registerButton.alpha = 1f
     }
 
     private fun signIn() {

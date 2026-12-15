@@ -2,7 +2,7 @@
 <resources>
     <color name="login_background">#21272C</color>
     <color name="login_title">#FFFFFFFF</color>
-    <color name="login_button_orange">#FFF57C00</color>
+    <color name="login_button_pink">#FFF05861</color>
     <color name="home_background">#FFF8FD</color>
     <color name="fab_pink">#F05861</color>
     <color name="appointment_text">#4F4B53</color>
