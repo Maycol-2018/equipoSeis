@@ -22,7 +22,7 @@ import com.example.dogapp.viewmodel.SaveState
 
 // (Yair) HU3: ventana "Nueva Cita". Muestra el formulario, valida los campos,
 // carga las razas desde la API y guarda la cita usando el ViewModel.
-// El Fragment solo maneja la pantalla: no sabe nada de Room ni de Retrofit (eso es del Repository).
+// El Fragment solo maneja la pantalla: no sabe nada de Firestore ni de Retrofit (eso es del Repository).
 // (Yair) Hilt (Proyecto II): necesario porque este Fragment usa un ViewModel con @HiltViewModel
 @AndroidEntryPoint
 class NewAppointmentFragment : Fragment() {
@@ -172,7 +172,7 @@ class NewAppointmentFragment : Fragment() {
                         R.string.new_appointment_saved,
                         Toast.LENGTH_SHORT
                     ).show()
-                    // Home observa Room con Flow, así que la lista se actualiza sola.
+                    // (Joel) Home escucha Firestore en tiempo real, así que la lista se actualiza sola.
                     findNavController().popBackStack()
                 }
 
